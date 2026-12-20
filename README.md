@@ -2,6 +2,8 @@
 
 **A calmer bench for repair cafés.**
 
+**Live app:** <https://menday.embarko.app/> *(hosted on Embarko)*
+
 Menday is an intake desk and bench journal for volunteer repair cafés. When a
 neighbour brings in a broken lamp, toaster or coat, you log a ticket, add a photo
 and write short bench notes as you work. The next volunteer — or future you —
@@ -42,6 +44,8 @@ person's ticket details, notes or photos.
 - [Supabase](https://supabase.com) for Auth, Postgres (with row-level security)
   and private file storage
 - [Zod](https://zod.dev) for server-side validation
+- [OpenNext for Cloudflare](https://opennext.js.org/cloudflare) deployed on
+  [Embarko](https://embarko.app)
 
 ## Install on Android & run in browser
 
@@ -114,11 +118,12 @@ a short setup notice, and protected routes send you back to sign-in.
 
 Open **Authentication → URL Configuration** in Supabase:
 
-- **Site URL:** `http://localhost:3000` while developing (change this to your
-  production URL after you deploy).
-- **Redirect URLs:** add `http://localhost:3000/auth/callback` and later
-  `https://your-domain.com/auth/callback`. Add any Vercel preview URLs you use
-  as well.
+- **Site URL:** `http://localhost:3000` while developing (or your live
+  production URL, such as `https://menday.embarko.app`).
+- **Redirect URLs:** add `http://localhost:3000/auth/callback` and your live
+  callback URL (such as `https://menday.embarko.app/auth/callback` or
+  `https://your-domain.com/auth/callback`). Add any preview URLs you use as
+  well.
 
 **Email magic link** works with the default Supabase email setup — no extra
 provider is needed. The app requests a link with a PKCE challenge, Supabase's
@@ -206,6 +211,23 @@ Admins cannot read or change anyone else's tickets, notes or photos. Row-level
 security still limits ticket and note rows to their owner, and a user can never
 change their own role because `profiles` only grants updates to three preference
 columns.
+
+## Deployed on Embarko
+
+Menday is live at **<https://menday.embarko.app/>**, hosted on Embarko using
+`@opennextjs/cloudflare` and Cloudflare Workers (`embarko.json`, `sites.json`,
+`freebuff.open-next.config.ts`, and `freebuff.wrangler.jsonc`).
+
+If you redeploy or connect your own Supabase project for the hosted app:
+
+1. In Supabase **Authentication → URL Configuration**, set **Site URL** to
+   `https://menday.embarko.app` and add
+   `https://menday.embarko.app/auth/callback` to **Redirect URLs**.
+2. Keep `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or the
+   browser fallback values in `src/lib/supabase/public-config.ts`) pointed at
+   your Supabase project, and run
+   [`supabase/migrations/20261219000000_init.sql`](supabase/migrations/20261219000000_init.sql)
+   in the Supabase SQL Editor.
 
 ## Deploy on Vercel
 
