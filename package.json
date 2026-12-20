@@ -1,26 +1,41 @@
 {
-  "name": "menday-scaffold-app",
-  "version": "0.1.0",
+  "name": "menday",
+  "version": "1.0.0",
   "private": true,
+  "description": "Menday — a calm intake desk and bench journal for volunteer repair cafés.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "node scripts/next.mjs dev --webpack",
+    "build": "node scripts/next.mjs build --webpack",
+    "start": "node scripts/next.mjs start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@next/swc-wasm-nodejs": "^16.5.3",
+    "@opennextjs/cloudflare": "1.20.12",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.148.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }
