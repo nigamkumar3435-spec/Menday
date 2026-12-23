@@ -40,6 +40,17 @@ Whether someone brings in a broken lamp, toaster, coat, or bicycle, Menday helps
 
 ---
 
+## 🎬 Demo Reels
+
+Two vertical (`9:16`) product demo reels are included in the repository:
+
+| Reel | Duration | Focus |
+|---|---|---|
+| [menday-reel.mp4](menday-reel.mp4) | 75s | Full Menday walkthrough, Embarko hosting workflow, RLS privacy & Android PWA (`#DeployWithEmbarko`) |
+| [menday-challenge-reel.mp4](menday-challenge-reel.mp4) | 26s | Built with Freebuff & shipped live via Embarko for the Embarko Student Challenge |
+
+---
+
 ## ✨ Key Features
 
 ### 1. 🔐 Secure Authentication
@@ -188,7 +199,8 @@ Menday/
 │   │   ├── page.tsx                 # Landing page
 │   │   ├── sign-in/                 # Authentication screen
 │   │   ├── auth/
-│   │   │   └── callback/            # OAuth and magic-link callback
+│   │   │   ├── callback/            # OAuth and magic-link callback
+│   │   │   └── complete/            # Auth completion screen
 │   │   └── (app)/
 │   │       ├── dashboard/           # Dashboard and activity
 │   │       ├── tickets/             # Ticket management
@@ -199,11 +211,15 @@ Menday/
 │   ├── components/                  # Reusable UI components
 │   ├── lib/
 │   │   ├── actions/                 # Server actions
-│   │   ├── supabase/                # Supabase clients
+│   │   ├── supabase/                # Supabase clients & public config
 │   │   ├── validation.ts            # Zod validation schemas
 │   │   └── ticket-query.ts          # Ticket filtering and queries
 │   │
 │   └── proxy.ts                     # Session refresh and route protection
+│
+├── public/
+│   ├── icons/                       # PWA icons
+│   └── sw.js                        # Service worker
 │
 ├── supabase/
 │   ├── migrations/
@@ -213,7 +229,12 @@ Menday/
 ├── scripts/
 │   └── next.mjs                     # Next.js launcher
 │
-├── .env.example
+├── embarko.json                     # Embarko project config
+├── sites.json                       # Edge site binding metadata
+├── freebuff.open-next.config.ts     # OpenNext Cloudflare adapter config
+├── freebuff.wrangler.jsonc          # Wrangler worker config
+├── menday-reel.mp4                  # 75-second product demo reel
+├── menday-challenge-reel.mp4        # 26-second Student Challenge reel
 ├── package.json
 └── README.md
 ```
@@ -233,7 +254,7 @@ Before running the project, make sure you have:
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/nigamkumar3435-spec/Menday.git
 cd Menday
 ```
 
@@ -245,19 +266,7 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create your local environment file:
-
-```bash
-cp .env.example .env.local
-```
-
-On Windows:
-
-```powershell
-copy .env.example .env.local
-```
-
-Add your Supabase credentials:
+Create a `.env.local` file in the project root with your Supabase credentials (or copy `.env.example` if present locally):
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
@@ -402,9 +411,11 @@ Administrative access does not grant access to other volunteers' ticket details,
 
 ### Live Deployment
 
-Menday is deployed on Embarko using OpenNext for Cloudflare and Cloudflare Workers.
+Menday is deployed on Embarko using OpenNext for Cloudflare and Cloudflare Workers (`embarko.json`, `sites.json`, `freebuff.open-next.config.ts`, and `freebuff.wrangler.jsonc`).
 
-**Live URL:** https://menday.embarko.app/
+- **Live URL:** https://menday.embarko.app/
+- **Supabase Site URL:** `https://menday.embarko.app`
+- **Supabase Redirect URL:** `https://menday.embarko.app/auth/callback`
 
 ### Deploy on Vercel
 
