@@ -2,7 +2,9 @@
 
 ### A Calmer Bench for Repair Cafés
 
-**Repair Ticket Management • Volunteer Workspace • Bench Journal • Privacy-First Design**
+A privacy-first repair management platform designed for volunteer repair cafés. Manage repair tickets, document progress, upload item photographs, and maintain a digital bench journal — all in one organized workspace.
+
+Built with **Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Supabase**.
 
 <p align="center">
   <a href="https://menday.embarko.app/">
@@ -23,90 +25,77 @@
 
 ## 📌 Overview
 
-**Menday** is a privacy-first repair management platform designed for volunteer repair cafés.
+**Menday** provides volunteer repair cafés with a simple digital workspace to manage the entire repair journey.
 
-It provides a simple digital workspace where volunteers can register broken items, document repair progress, upload photos, and maintain timestamped bench notes.
+From registering broken items such as lamps, toasters, bicycles, and clothing to recording diagnoses, repair outcomes, and volunteer work, Menday helps keep repair activities organized and accessible.
 
-Whether someone brings in a broken lamp, toaster, coat, or bicycle, Menday helps volunteers record the repair journey and makes it easier to continue unfinished work.
+### 🎯 Core Objectives
 
-### 🎯 Core Idea
-
-- Organize repair requests through digital tickets.
-- Maintain a history of diagnoses, outcomes, and bench notes.
+- Digitize repair requests using structured tickets.
+- Maintain a history of diagnoses, outcomes, and repair notes.
 - Track repair activity and volunteer contributions.
-- Protect individual volunteer ticket information through role-based access and database security.
-
-**Live Application:** https://menday.embarko.app/
-
----
-
-## 🎬 Demo Reels
-
-Two vertical (`9:16`) product demo reels are included in the repository:
-
-| Reel | Duration | Focus |
-|---|---|---|
-| [menday-reel.mp4](menday-reel.mp4) | 75s | Full Menday walkthrough, Embarko hosting workflow, RLS privacy & Android PWA (`#DeployWithEmbarko`) |
-| [menday-challenge-reel.mp4](menday-challenge-reel.mp4) | 26s | Built with Freebuff & shipped live via Embarko for the Embarko Student Challenge |
+- Provide administrators with useful workshop statistics.
+- Protect volunteer information through role-based access and database-level security.
 
 ---
 
 ## ✨ Key Features
 
-### 1. 🔐 Secure Authentication
+### 🔐 1. Secure Authentication
 - Email magic-link authentication.
 - Google and GitHub sign-in.
 - Supabase Auth integration.
 - Protected application routes.
 - Automatic redirection to the originally requested page after sign-in.
 
-### 2. 🎫 Repair Ticket Management
+### 🎫 2. Repair Ticket Management
 - Create, view, update, and delete repair tickets.
-- Record item name, owner, contact information, and category.
+- Record item name, owner, and contact information.
+- Categorize repair requests.
 - Set priority, status, intake date, and target date.
-- Document the owner's problem description, diagnosis, and repair outcome.
+- Document problem descriptions, diagnoses, and repair outcomes.
 
-### 3. 📸 Intake Photo Management
-- Upload repair-item photographs.
-- Supports JPG, PNG, and WebP.
+### 📸 3. Intake Photo Management
+- Upload photographs of items submitted for repair.
+- Supports JPG, PNG, and WebP formats.
 - Maximum upload size: 5 MB.
 - Private Supabase Storage.
 - Short-lived signed URLs for secure photo previews.
 - Android camera capture support.
 
-### 4. 📝 Digital Bench Journal
+### 📝 4. Digital Bench Journal
 - Add timestamped repair notes.
 - Record optional time spent on repairs.
-- Edit and delete notes.
-- View notes in newest-first order.
+- Edit and delete existing notes.
+- Display notes in newest-first order.
 - Maintain repair progress for future reference.
 
-### 5. 📊 Interactive Dashboard
+### 📊 5. Interactive Dashboard
 - View open repair tickets.
 - Track items ready for pickup.
 - Monitor monthly bench hours.
 - View recent repair activity.
-- Understand the most frequently repaired categories.
+- Identify frequently repaired categories.
 
-### 6. 🔎 Search, Filter & Sort
+### 🔎 6. Search, Filter & Sort
 - Search by item, owner, problem, diagnosis, and outcome.
 - Filter by status, category, priority, and target date.
 - Sort by newest activity, oldest first, target date, or priority.
 
-### 7. 👨‍💼 Admin Overview
+### 👨‍💼 7. Admin Overview
 - View aggregate repair statistics.
 - Monitor repair outcomes and category breakdowns.
 - Track ticket status distribution.
-- View the volunteer directory.
-- Access aggregate workshop activity without accessing individual volunteers' ticket details.
+- Access the volunteer directory.
+- Monitor overall workshop activity without accessing individual volunteers' private ticket details.
 
-### 8. 📱 Android Progressive Web App
+### 📱 8. Android Progressive Web App
 - Installable Android PWA.
 - Responsive mobile and desktop interface.
 - Android-style top bar and navigation drawer.
 - Bottom navigation with pill indicator.
 - Material-style bottom sheets.
-- Camera photo capture.
+- Direct camera photo capture.
 - Loading skeletons and helpful empty states.
 - Offline fallback experience.
 
@@ -114,15 +103,19 @@ Two vertical (`9:16`) product demo reels are included in the repository:
 
 ## 🏗️ Application Architecture
 
+Menday uses a Next.js application connected to Supabase for authentication, database operations, and private file storage.
+
 ```mermaid
 flowchart TD
     A["Volunteer / Admin"] --> B["Next.js 16 Application"]
     B --> C["Authentication & Protected Routes"]
     C --> D["Server Actions + Zod Validation"]
     D --> E["Supabase Backend"]
+
     E --> F["PostgreSQL Database"]
     E --> G["Supabase Auth"]
     E --> H["Private Supabase Storage"]
+
     F --> I["Row Level Security"]
     I --> J["User-Specific Tickets & Notes"]
     F --> K["Aggregate Admin Statistics"]
@@ -138,35 +131,35 @@ flowchart TD
 | Zod | Form and data validation |
 | Supabase Auth | User authentication |
 | PostgreSQL | Persistent application data |
-| Row Level Security | User-level database access control |
-| Supabase Storage | Private repair-item photographs |
-| Tailwind CSS | Responsive interface styling |
+| Row Level Security | Database access control |
+| Supabase Storage | Private repair photographs |
+| Tailwind CSS v4 | Responsive interface styling |
 
 ---
 
 ## 🔒 Privacy & Data Security
 
-Privacy is a core part of Menday's design.
+Privacy is a core part of Menday's architecture.
 
-**Volunteer privacy**
+### Volunteer Privacy
 - Volunteers can access only their own repair tickets.
-- Ticket notes and photographs remain private.
+- Bench notes and photographs remain private.
 - Users cannot modify their own administrative role.
 - Server-side authentication and validation protect application operations.
 
-**Database security**
+### Database Security
 - PostgreSQL Row Level Security (RLS) policies protect ticket and note records.
 - Profile updates are restricted to permitted preference fields.
 - Storage policies restrict photographs to their owner's storage folder.
-- Admin statistics return aggregate information rather than private ticket content.
+- Admin statistics provide aggregate information rather than private ticket content.
 
-**Admin access boundaries**
+### Admin Access Boundaries
 
 | Information | Volunteer | Admin |
-|---|---|---|
-| Own tickets | <span>✓</span> | <span>✓</span> |
-| Own bench notes | <span>✓</span> | <span>✓</span> |
-| Own photographs | <span>✓</span> | <span>✓</span> |
+|---|:---:|:---:|
+| Own tickets | ✓ | ✓ |
+| Own bench notes | ✓ | ✓ |
+| Own photographs | ✓ | ✓ |
 | Aggregate statistics | — | ✓ |
 | Volunteer directory | — | ✓ |
 | Other volunteers' ticket details | — | — |
@@ -175,12 +168,13 @@ Privacy is a core part of Menday's design.
 
 ## 🛠️ Technology Stack
 
-| Layer | Technologies |
+| Category | Technologies |
 |---|---|
 | Frontend | Next.js 16, React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Backend & Database | Supabase, PostgreSQL |
+| Backend | Supabase |
+| Database | PostgreSQL |
 | Authentication | Supabase Auth |
 | File Storage | Supabase Storage |
 | Validation | Zod |
@@ -196,45 +190,45 @@ Menday/
 │
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx                 # Landing page
-│   │   ├── sign-in/                 # Authentication screen
+│   │   ├── page.tsx
+│   │   ├── sign-in/
 │   │   ├── auth/
-│   │   │   ├── callback/            # OAuth and magic-link callback
-│   │   │   └── complete/            # Auth completion screen
+│   │   │   ├── callback/
+│   │   │   └── complete/
 │   │   └── (app)/
-│   │       ├── dashboard/           # Dashboard and activity
-│   │       ├── tickets/             # Ticket management
-│   │       │   └── [id]/            # Ticket details and bench notes
-│   │       ├── settings/            # Profile and preferences
-│   │       └── admin/               # Admin overview
+│   │       ├── dashboard/
+│   │       ├── tickets/
+│   │       │   └── [id]/
+│   │       ├── settings/
+│   │       └── admin/
 │   │
-│   ├── components/                  # Reusable UI components
+│   ├── components/
 │   ├── lib/
-│   │   ├── actions/                 # Server actions
-│   │   ├── supabase/                # Supabase clients & public config
-│   │   ├── validation.ts            # Zod validation schemas
-│   │   └── ticket-query.ts          # Ticket filtering and queries
+│   │   ├── actions/
+│   │   ├── supabase/
+│   │   ├── validation.ts
+│   │   └── ticket-query.ts
 │   │
-│   └── proxy.ts                     # Session refresh and route protection
+│   └── proxy.ts
 │
 ├── public/
-│   ├── icons/                       # PWA icons
-│   └── sw.js                        # Service worker
+│   ├── icons/
+│   └── sw.js
 │
 ├── supabase/
 │   ├── migrations/
-│   │   └── 20261219000000_init.sql  # Database schema and RLS
-│   └── seed.sql                     # Optional demo data
+│   │   └── 20261219000000_init.sql
+│   └── seed.sql
 │
 ├── scripts/
-│   └── next.mjs                     # Next.js launcher
+│   └── next.mjs
 │
-├── embarko.json                     # Embarko project config
-├── sites.json                       # Edge site binding metadata
-├── freebuff.open-next.config.ts     # OpenNext Cloudflare adapter config
-├── freebuff.wrangler.jsonc          # Wrangler worker config
-├── menday-reel.mp4                  # 75-second product demo reel
-├── menday-challenge-reel.mp4        # 26-second Student Challenge reel
+├── embarko.json
+├── sites.json
+├── freebuff.open-next.config.ts
+├── freebuff.wrangler.jsonc
+├── menday-reel.mp4
+├── menday-challenge-reel.mp4
 ├── package.json
 └── README.md
 ```
@@ -245,7 +239,7 @@ Menday/
 
 ### Prerequisites
 
-Before running the project, make sure you have:
+Make sure you have:
 
 - Node.js 20.9 or newer
 - npm
@@ -266,7 +260,7 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create a `.env.local` file in the project root with your Supabase credentials (or copy `.env.example` if present locally):
+Create a `.env.local` file in the project root.
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
@@ -317,23 +311,23 @@ Redirect URL:
 http://localhost:3000/auth/callback
 ```
 
-Enable the desired authentication providers under:
+Enable your preferred authentication providers under:
 
 **Authentication → Providers**
 
-Available methods:
+Supported methods:
 
 - Email magic link
 - Google OAuth
 - GitHub OAuth
 
-### 6. Run the Development Server
+### 6. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open your browser:
+Open:
 
 ```text
 http://localhost:3000
@@ -343,10 +337,10 @@ http://localhost:3000
 
 ## 📱 Install on Android
 
-Menday can be installed as a Progressive Web App.
+Menday supports installation as a Progressive Web App.
 
-1. Open the live application in Chrome on your Android device.
-2. Tap **Install Android app** when prompted.
+1. Open the [Menday Live Application](https://menday.embarko.app/) in Chrome on Android.
+2. Tap **Install Android app** if prompted.
 3. Alternatively, open Chrome's three-dot menu.
 4. Select **Install app** or **Add to Home screen**.
 5. Launch Menday from your home screen.
@@ -396,7 +390,8 @@ WHERE email = 'person@example.com';
 The volunteer should sign out and sign in again to access the Admin Overview.
 
 Admins can view:
-- Total tickets and open tickets.
+
+- Total and open tickets.
 - Active volunteer count.
 - Total bench hours.
 - Repair outcomes.
@@ -407,15 +402,39 @@ Administrative access does not grant access to other volunteers' ticket details,
 
 ---
 
+## 🎬 Demo Reels
+
+Two vertical (9:16) product showcase reels are included in the repository.
+
+| Demo | Duration | Focus |
+|---|---:|---|
+| [Menday Product Reel](menday-reel.mp4) | 75 seconds | Full product walkthrough, Embarko hosting, RLS privacy, and Android PWA |
+| [Menday Challenge Reel](menday-challenge-reel.mp4) | 26 seconds | Built with Freebuff and shipped live through Embarko for the Student Challenge |
+
+**Project showcase:** `#DeployWithEmbarko`
+
+---
+
 ## 🌐 Deployment
 
 ### Live Deployment
 
-Menday is deployed on Embarko using OpenNext for Cloudflare and Cloudflare Workers (`embarko.json`, `sites.json`, `freebuff.open-next.config.ts`, and `freebuff.wrangler.jsonc`).
+Menday is deployed on Embarko using OpenNext for Cloudflare and Cloudflare Workers.
 
-- **Live URL:** https://menday.embarko.app/
-- **Supabase Site URL:** `https://menday.embarko.app`
-- **Supabase Redirect URL:** `https://menday.embarko.app/auth/callback`
+- **Live Application:** https://menday.embarko.app/
+- **Hosting:** Embarko
+- **Application Adapter:** OpenNext
+- **Backend:** Supabase
+
+Production Supabase authentication URLs:
+
+```text
+Site URL:
+https://menday.embarko.app
+
+Redirect URL:
+https://menday.embarko.app/auth/callback
+```
 
 ### Deploy on Vercel
 
@@ -437,13 +456,13 @@ Example:
 https://your-domain.vercel.app/auth/callback
 ```
 
-The Supabase project continues to host the database and private photographs.
+Your Supabase project continues to host the database and private photographs.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions and suggestions are welcome!
+Contributions, suggestions, and improvements are welcome!
 
 1. Fork the repository.
 2. Create a new feature branch.
@@ -462,5 +481,5 @@ Add a `LICENSE` file to the repository to specify the terms under which the proj
 <p align="center">
   <strong>🛠️ Menday — Repair More. Waste Less. Keep Things Working.</strong>
   <br/>
-  A calmer digital workspace for people who believe broken things deserve another chance.
+  <sub>A calmer digital workspace for people who believe broken things deserve another chance.</sub>
 </p>
